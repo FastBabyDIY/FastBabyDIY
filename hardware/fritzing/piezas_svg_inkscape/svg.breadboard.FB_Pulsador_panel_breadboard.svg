@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:svg="http://www.w3.org/2000/svg" version="1.2" baseProfile="tiny" width="0.80in" height="0.80in" viewBox="0 0 80 80">
+<g id="breadboard">
+<rect x="15" y="15" width="50" height="50" rx="4" fill="#37474f" stroke="#263746" stroke-width="1.4"/><circle cx="40" cy="40" r="17" fill="#2e7d32" stroke="#263746"/><circle cx="40" cy="40" r="11" fill="#43a047"/><line x1="5" y1="30" x2="15" y2="30" stroke="#263746" stroke-width="2"/><line x1="5" y1="50" x2="15" y2="50" stroke="#263746" stroke-width="2"/><circle id="connector0pin" cx="5" cy="30" r="3.2" fill="#c8d5df" stroke="#263746" stroke-width="0.8"/><circle id="connector1pin" cx="5" cy="50" r="3.2" fill="#222222" stroke="#263746" stroke-width="0.8"/>
+</g>
+</svg>

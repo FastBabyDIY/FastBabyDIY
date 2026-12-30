@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:svg="http://www.w3.org/2000/svg" version="1.2" baseProfile="tiny" width="1.80in" height="0.60in" viewBox="0 0 180 60">
+<g id="breadboard">
+<rect x="30" y="15" width="120" height="30" rx="12" fill="#212121" stroke="#263746" stroke-width="1.4"/><rect x="72" y="8" width="36" height="20" rx="3" fill="#ffd54f" stroke="#263746"/><text x="90" y="23" font-family="DejaVu Sans, Arial, sans-serif" font-size="8" font-weight="bold" fill="#263746" text-anchor="middle">7,5 A</text><text x="90" y="42" font-family="DejaVu Sans, Arial, sans-serif" font-size="8" font-weight="bold" fill="#ffffff" text-anchor="middle">F</text><line x1="10" y1="30" x2="30" y2="30" stroke="#B71C1C" stroke-width="3"/><line x1="150" y1="30" x2="170" y2="30" stroke="#B71C1C" stroke-width="3"/><circle id="connector0pin" cx="10" cy="30" r="3.2" fill="#B71C1C" stroke="#263746" stroke-width="0.8"/><circle id="connector1pin" cx="170" cy="30" r="3.2" fill="#B71C1C" stroke="#263746" stroke-width="0.8"/>
+</g>
+</svg>

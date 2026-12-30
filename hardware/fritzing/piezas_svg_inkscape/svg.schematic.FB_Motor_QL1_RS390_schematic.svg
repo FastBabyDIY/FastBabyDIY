@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:svg="http://www.w3.org/2000/svg" version="1.2" baseProfile="tiny" width="1.20in" height="1.20in" viewBox="0 0 120 120">
+<g id="schematic">
+<rect x="30" y="30" width="60" height="60" fill="#FFFFC2" stroke="#840000" stroke-width="2"/><text x="60.0" y="58.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" font-weight="bold" fill="#840000" text-anchor="middle">M</text><text x="60.0" y="71.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="7" font-weight="normal" fill="#006464" text-anchor="middle">RS390</text><text x="60" y="41" font-family="DejaVu Sans, Arial, sans-serif" font-size="8" font-weight="bold" fill="#008484" text-anchor="middle">1</text><line id="connector0pin" x1="60" y1="0" x2="60" y2="30" stroke="#EF6C00" stroke-width="2"/><rect id="connector0terminal" x="59.5" y="-0.5" width="1" height="1" fill="none" stroke="none"/><text x="60" y="85" font-family="DejaVu Sans, Arial, sans-serif" font-size="8" font-weight="bold" fill="#008484" text-anchor="middle">2</text><line id="connector1pin" x1="60" y1="120" x2="60" y2="90" stroke="#EF6C00" stroke-width="2"/><rect id="connector1terminal" x="59.5" y="119.5" width="1" height="1" fill="none" stroke="none"/>
+</g>
+</svg>

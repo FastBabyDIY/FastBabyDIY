@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:svg="http://www.w3.org/2000/svg" version="1.2" baseProfile="tiny" width="1.30in" height="1.00in" viewBox="0 0 130 100">
+<g id="schematic">
+<rect x="30" y="30" width="70" height="40" fill="#FFFFC2" stroke="#840000" stroke-width="2"/><text x="65.0" y="48.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" font-weight="bold" fill="#840000" text-anchor="middle">F</text><text x="65.0" y="61.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="7" font-weight="normal" fill="#006464" text-anchor="middle">7,5 A</text><text x="34" y="53" font-family="DejaVu Sans, Arial, sans-serif" font-size="8" font-weight="bold" fill="#008484" text-anchor="start">1</text><line id="connector0pin" x1="0" y1="50" x2="30" y2="50" stroke="#B71C1C" stroke-width="2"/><rect id="connector0terminal" x="-0.5" y="49.5" width="1" height="1" fill="none" stroke="none"/><text x="96" y="53" font-family="DejaVu Sans, Arial, sans-serif" font-size="8" font-weight="bold" fill="#008484" text-anchor="end">2</text><line id="connector1pin" x1="130" y1="50" x2="100" y2="50" stroke="#B71C1C" stroke-width="2"/><rect id="connector1terminal" x="129.5" y="49.5" width="1" height="1" fill="none" stroke="none"/>
+</g>
+</svg>
