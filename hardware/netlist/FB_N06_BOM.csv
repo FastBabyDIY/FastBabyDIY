@@ -1,0 +1,24 @@
+Ref,Valor / modelo,Descripción,Nivel,Estado
+U1,Arduino Mega 2560,Controlador,N01,en diseño
+J1,HC-SR04,Sensor de distancia frontal,N01,en diseño
+S1,Pulsador NA,Pulsador avance,N02,en diseño
+S2,Pulsador NA,Pulsador derecha,N02,en diseño
+S3,Pulsador NA,Pulsador izquierda,N02,en diseño
+U3,HC-05,Módulo Bluetooth (Serial1),N03,en diseño
+R4,1 kΩ,Divisor TX1 → RXD (superior),N03,en diseño
+R5,2 kΩ,Divisor TX1 → RXD (inferior),N03,en diseño
+B1,Powery UP5-12 12 V 5 Ah,Batería GEL,N04,en diseño
+F1,"Fusible 7,5 A lento + portafusible",Protección general,N04,propuesto
+SW1,Interruptor 12 V 10 A,Interruptor general,N04,propuesto
+U2,XL4005,"Convertidor 12 V → 5,0 V",N04,en diseño
+U4,DRV8871,Driver motor izquierdo,N04,en diseño
+U5,DRV8871,Driver motor derecho,N04,en diseño
+M1,QL-1 RS390,Motor izquierdo,N04,en diseño
+M2,QL-1 RS390,Motor derecho,N04,en diseño
+J2,HC-SR04,Sensor de distancia izquierdo,N05,en diseño
+J3,HC-SR04,Sensor de distancia derecho,N05,en diseño
+R1,51 kΩ,Divisor de batería (superior),N06,en diseño
+R2,20 kΩ,Divisor de batería (inferior),N06,en diseño
+C1,1 µF,Filtro de la medida de batería,N06,en diseño
+R3,330 Ω,Limitador del LED,N06,en diseño
+D1,LED rojo 3 mm,Aviso de batería,N06,en diseño
