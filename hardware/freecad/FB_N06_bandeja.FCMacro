@@ -1,0 +1,259 @@
+# -*- coding: utf-8 -*-
+# FastBabyDIY · Nivel 06 · Bandeja de montaje (sin PCB propia)
+# ------------------------------------------------------------------
+# Macro para FreeCAD 0.21 / 1.0.
+# Uso: Macro > Macros... > (elegir este archivo) > Ejecutar
+#      o en consola:  freecadcmd FB_N06_bandeja.FCMacro
+#
+# Crea un documento paramétrico con:
+#   - Hoja "Parametros": todas las medidas (base, pared, separadores,
+#     posición de cada módulo...). Cambia un valor y pulsa Recalcular.
+#   - Bandeja: base + pared + separadores M3 + columnas de tapa +
+#     retenedores del HC-05 + canales de cable + pasos de cable +
+#     agujeros de fijación al coche.
+#   - Tapa ventilada.
+#   - Módulos simplificados (cajas de color) para comprobar el espacio.
+# Guarda FB_N06_bandeja.FCStd y exporta STEP y STL en ~/FastBabyDIY_N06/
+#
+# Medidas de módulos NOMINALES: medir las placas reales antes de imprimir.
+# Licencia: CERN-OHL-S-2.0 · UCLM · FastBabyDIY
+# ------------------------------------------------------------------
+
+import os
+import FreeCAD as App
+import Part
+
+OUT_DIR = os.path.join(os.path.expanduser('~'), 'FastBabyDIY_N06')
+DOC_NAME = 'FB_N06_bandeja'
+
+# ------------------------------------------------------------------
+# Parámetros (alias, valor, unidad, descripción)
+# ------------------------------------------------------------------
+PARAMS = [
+    ('largo', 220, 'mm', 'Largo de la base'),
+    ('ancho', 150, 'mm', 'Ancho de la base'),
+    ('espesor', 3, 'mm', 'Espesor de la base'),
+    ('pared_alto', 32, 'mm', 'Altura total de la pared'),
+    ('pared_esp', 2, 'mm', 'Espesor de la pared'),
+    ('sep_d', 6, 'mm', 'Diámetro de los separadores'),
+    ('sep_alto', 6, 'mm', 'Altura de los separadores'),
+    ('tal_d', 2.8, 'mm', 'Taladro para tornillo M3 autorroscante'),
+    ('fij_d', 4.5, 'mm', 'Agujero de fijación al coche'),
+    ('boss_d', 8, 'mm', 'Diámetro de las columnas de la tapa'),
+    ('tapa_esp', 2.5, 'mm', 'Espesor de la tapa'),
+    ('tapa_tal_d', 3.4, 'mm', 'Agujero de paso M3 en la tapa'),
+    ('canal_alto', 8, 'mm', 'Altura de las paredes de canal'),
+    ('canal_esp', 1.6, 'mm', 'Espesor de las paredes de canal'),
+    ('canal_ancho', 8, 'mm', 'Ancho útil del canal'),
+    ('paso_a', 14, 'mm', 'Ancho del paso de cable en pared'),
+    ('paso_h', 10, 'mm', 'Profundidad del paso de cable'),
+    ('ranura_l', 40, 'mm', 'Largo de las ranuras de ventilación'),
+    ('ranura_a', 3, 'mm', 'Ancho de las ranuras de ventilación'),
+    # posiciones de módulos (esquina inferior izquierda)
+    ('mega_x', 92, 'mm', 'U1 Mega 2560 · X'), ('mega_y', 42, 'mm', 'U1 Mega 2560 · Y'),
+    ('xl_x', 12, 'mm', 'U2 XL4005 · X'), ('xl_y', 112, 'mm', 'U2 XL4005 · Y'),
+    ('drv1_x', 14, 'mm', 'U4 DRV8871 izq. · X'), ('drv1_y', 62, 'mm', 'U4 DRV8871 izq. · Y'),
+    ('drv2_x', 14, 'mm', 'U5 DRV8871 der. · X'), ('drv2_y', 22, 'mm', 'U5 DRV8871 der. · Y'),
+    ('hc_x', 165, 'mm', 'U3 HC-05 · X'), ('hc_y', 112, 'mm', 'U3 HC-05 · Y'),
+    ('x1_x', 14, 'mm', 'X1 bornero potencia · X'), ('x1_y', 88, 'mm', 'X1 bornero potencia · Y'),
+    ('x2_x', 200, 'mm', 'X2 conector sensores · X'), ('x2_y', 50, 'mm', 'X2 conector sensores · Y'),
+    ('xr_x', 112, 'mm', 'XR regleta de pasivos · X'), ('xr_y', 104, 'mm', 'XR regleta de pasivos · Y'),
+    ('canal1_x', 66, 'mm', 'Canal vertical · X'), ('canal1_y', 14, 'mm', 'Canal vertical · Y'),
+    ('canal1_l', 122, 'mm', 'Canal vertical · largo'),
+    ('canal2_x', 92, 'mm', 'Canal horizontal · X'), ('canal2_y', 14, 'mm', 'Canal horizontal · Y'),
+    ('canal2_l', 101, 'mm', 'Canal horizontal · largo'),
+]
+
+# Módulos: prefijo de alias, tamaño (l, a, h), agujeros relativos, color
+MODULES = [
+    ('U1_Mega2560', 'mega', (101.6, 53.3, 15),
+     [(13.97, 2.54), (15.24, 50.8), (66.04, 7.62), (66.04, 35.56), (90.17, 50.8), (96.52, 2.54)],
+     (0.0, 0.45, 0.65)),
+    ('U2_XL4005', 'xl', (54, 23, 18), [(3.5, 3.5), (50.5, 19.5)], (0.15, 0.35, 0.75)),
+    ('U4_DRV8871_izq', 'drv1', (25.4, 20.3, 10), [(2.5, 2.5), (22.9, 2.5)], (0.55, 0.1, 0.55)),
+    ('U5_DRV8871_der', 'drv2', (25.4, 20.3, 10), [(2.5, 2.5), (22.9, 2.5)], (0.55, 0.1, 0.55)),
+    ('U3_HC05', 'hc', (37.3, 15.5, 7), [], (0.1, 0.35, 0.8)),
+    ('X1_Bornero_potencia', 'x1', (40, 12, 12), [(4, 6), (36, 6)], (0.3, 0.6, 0.3)),
+    ('X2_Conector_sensores', 'x2', (10, 36, 10), [(5, 4), (5, 32)], (0.3, 0.6, 0.3)),
+    ('XR_Regleta_pasivos', 'xr', (40, 20, 10), [(4, 10), (36, 10)], (0.85, 0.65, 0.1)),
+]
+
+FIJACIONES = [(40, 9), (180, 9), (40, 141), (180, 141)]          # mm, fijos
+PASOS = [('izq', 40), ('izq', 120), ('der', 68), ('abajo', 150)]  # mm a lo largo de la pared
+
+S = 'Parametros'
+
+
+def q(v):
+    """Literal con unidades para expresiones."""
+    return '%s mm' % repr(float(v))
+
+
+doc = App.newDocument(DOC_NAME)
+sheet = doc.addObject('Spreadsheet::Sheet', S)
+sheet.set('A1', 'Parámetro')
+sheet.set('B1', 'Valor')
+sheet.set('C1', 'Descripción')
+for i, (alias, val, unit, desc) in enumerate(PARAMS, start=2):
+    sheet.set('A%d' % i, alias)
+    sheet.set('B%d' % i, '%s %s' % (val, unit))
+    sheet.set('C%d' % i, desc)
+    sheet.setAlias('B%d' % i, alias)
+doc.recompute()
+
+
+def box(name, L, W, H, x, y, z):
+    o = doc.addObject('Part::Box', name)
+    for prop, ex in (('Length', L), ('Width', W), ('Height', H),
+                     ('Placement.Base.x', x), ('Placement.Base.y', y), ('Placement.Base.z', z)):
+        o.setExpression(prop, ex)
+    return o
+
+
+def cyl(name, D, H, x, y, z):
+    o = doc.addObject('Part::Cylinder', name)
+    for prop, ex in (('Radius', '(%s) / 2' % D), ('Height', H),
+                     ('Placement.Base.x', x), ('Placement.Base.y', y), ('Placement.Base.z', z)):
+        o.setExpression(prop, ex)
+    return o
+
+
+def multifuse(name, shapes):
+    o = doc.addObject('Part::MultiFuse', name)
+    o.Shapes = shapes
+    if hasattr(o, 'Refine'):
+        o.Refine = True
+    return o
+
+
+def cut(name, base, tool):
+    o = doc.addObject('Part::Cut', name)
+    o.Base = base
+    o.Tool = tool
+    if hasattr(o, 'Refine'):
+        o.Refine = True
+    return o
+
+
+p = lambda a: '%s.%s' % (S, a)
+E, H, W = p('espesor'), p('pared_alto'), p('pared_esp')
+
+# ---------------- Bandeja: sólidos que se suman ----------------
+suma = []
+exterior = box('Exterior', p('largo'), p('ancho'), H, '0 mm', '0 mm', '0 mm')
+interior = box('Interior', '%s - 2 * %s' % (p('largo'), W), '%s - 2 * %s' % (p('ancho'), W), H, W, W, E)
+suma.append(cut('Cuerpo', exterior, interior))
+
+boss_pos = [
+    ('%s + %s / 2' % (W, p('boss_d')), '%s + %s / 2' % (W, p('boss_d'))),
+    ('%s - %s - %s / 2' % (p('largo'), W, p('boss_d')), '%s + %s / 2' % (W, p('boss_d'))),
+    ('%s + %s / 2' % (W, p('boss_d')), '%s - %s - %s / 2' % (p('ancho'), W, p('boss_d'))),
+    ('%s - %s - %s / 2' % (p('largo'), W, p('boss_d')), '%s - %s - %s / 2' % (p('ancho'), W, p('boss_d'))),
+]
+for i, (bx, by) in enumerate(boss_pos, start=1):
+    suma.append(cyl('Columna_tapa_%d' % i, p('boss_d'), H, bx, by, '0 mm'))
+
+taladros = []
+for name, pre, size, holes, color in MODULES:
+    for j, (hx, hy) in enumerate(holes, start=1):
+        x = '%s + %s' % (p(pre + '_x'), q(hx))
+        y = '%s + %s' % (p(pre + '_y'), q(hy))
+        suma.append(cyl('Sep_%s_%d' % (pre, j), p('sep_d'), p('sep_alto'), x, y, E))
+        taladros.append(cyl('Tal_%s_%d' % (pre, j), p('tal_d'), H, x, y, '-1 mm'))
+
+# retenedores del HC-05 (4 postes de 3 x 3 x 6 mm con 0,3 mm de holgura)
+l_hc, a_hc = MODULES[4][2][0], MODULES[4][2][1]
+for k, (dx, dy) in enumerate([(-3.3, -3.3), (l_hc + 0.3, -3.3), (-3.3, a_hc + 0.3), (l_hc + 0.3, a_hc + 0.3)], start=1):
+    suma.append(box('Reten_HC05_%d' % k, '3 mm', '3 mm', '6 mm',
+                    '%s + %s' % (p('hc_x'), q(dx)), '%s + %s' % (p('hc_y'), q(dy)), E))
+
+# canales de cable: dos paredes paralelas
+off = '(%s + %s)' % (p('canal_ancho'), p('canal_esp'))
+suma.append(box('Canal1_a', p('canal_esp'), p('canal1_l'), p('canal_alto'), p('canal1_x'), p('canal1_y'), E))
+suma.append(box('Canal1_b', p('canal_esp'), p('canal1_l'), p('canal_alto'), '%s + %s' % (p('canal1_x'), off), p('canal1_y'), E))
+suma.append(box('Canal2_a', p('canal2_l'), p('canal_esp'), p('canal_alto'), p('canal2_x'), p('canal2_y'), E))
+suma.append(box('Canal2_b', p('canal2_l'), p('canal_esp'), p('canal_alto'), p('canal2_x'), '%s + %s' % (p('canal2_y'), off), E))
+
+bandeja_suma = multifuse('Bandeja_suma', suma)
+
+# ---------------- Bandeja: huecos ----------------
+for i, (bx, by) in enumerate(boss_pos, start=1):
+    taladros.append(cyl('Tal_columna_%d' % i, p('tal_d'), H, bx, by, '%s + 2 mm' % E))
+for i, (fx, fy) in enumerate(FIJACIONES, start=1):
+    taladros.append(cyl('Fijacion_%d' % i, p('fij_d'), '%s + 2 mm' % E, q(fx), q(fy), '-1 mm'))
+for i, (side, pos) in enumerate(PASOS, start=1):
+    z = '%s - %s' % (H, p('paso_h'))
+    h = '%s + 1 mm' % p('paso_h')
+    c = '%s - %s / 2' % (q(pos), p('paso_a'))
+    if side == 'izq':
+        taladros.append(box('Paso_cable_%d' % i, '%s + 2 mm' % W, p('paso_a'), h, '-1 mm', c, z))
+    elif side == 'der':
+        taladros.append(box('Paso_cable_%d' % i, '%s + 2 mm' % W, p('paso_a'), h,
+                            '%s - %s - 1 mm' % (p('largo'), W), c, z))
+    else:
+        taladros.append(box('Paso_cable_%d' % i, p('paso_a'), '%s + 2 mm' % W, h, c, '-1 mm', z))
+
+huecos = multifuse('Bandeja_huecos', taladros)
+bandeja = cut('Bandeja', bandeja_suma, huecos)
+
+# ---------------- Tapa ----------------
+tapa_placa = box('Tapa_placa', p('largo'), p('ancho'), p('tapa_esp'), '0 mm', '0 mm', H)
+tapa_huecos = []
+for i, (bx, by) in enumerate(boss_pos, start=1):
+    tapa_huecos.append(cyl('Tapa_tal_%d' % i, p('tapa_tal_d'), '%s + 2 mm' % p('tapa_esp'), bx, by, '%s - 1 mm' % H))
+for i in range(6):   # sobre la zona de potencia
+    tapa_huecos.append(box('Ranura_pot_%d' % (i + 1), p('ranura_l'), p('ranura_a'), '%s + 2 mm' % p('tapa_esp'),
+                           '16 mm', q(25 + i * 18), '%s - 1 mm' % H))
+for i in range(4):   # sobre el Mega
+    tapa_huecos.append(box('Ranura_mega_%d' % (i + 1), p('ranura_l'), p('ranura_a'), '%s + 2 mm' % p('tapa_esp'),
+                           '122 mm', q(55 + i * 10), '%s - 1 mm' % H))
+tapa = cut('Tapa', tapa_placa, multifuse('Tapa_huecos', tapa_huecos))
+
+# ---------------- Módulos simplificados ----------------
+modulos = []
+for name, pre, (l, a, h), holes, color in MODULES:
+    z = '%s + %s' % (E, p('sep_alto')) if holes else E
+    m = box(name, q(l), q(a), q(h), p(pre + '_x'), p(pre + '_y'), z)
+    modulos.append((m, color))
+
+doc.recompute()
+
+# ---------------- Organización y colores ----------------
+g_aux = doc.addObject('App::DocumentObjectGroup', 'Construccion')
+g_mod = doc.addObject('App::DocumentObjectGroup', 'Modulos')
+for o in doc.Objects:
+    if o in (bandeja, tapa, sheet, g_aux, g_mod) or o in [m for m, _ in modulos]:
+        continue
+    g_aux.addObject(o)
+for m, _ in modulos:
+    g_mod.addObject(m)
+
+if App.GuiUp:
+    import FreeCADGui as Gui
+    for o in g_aux.Group:
+        o.ViewObject.Visibility = False
+    bandeja.ViewObject.ShapeColor = (0.80, 0.80, 0.78)
+    tapa.ViewObject.ShapeColor = (0.85, 0.85, 0.85)
+    tapa.ViewObject.Transparency = 70
+    for m, color in modulos:
+        m.ViewObject.ShapeColor = color
+    Gui.activeDocument().activeView().viewIsometric()
+    Gui.SendMsgToActiveView('ViewFit')
+
+# ---------------- Guardar y exportar ----------------
+if not os.path.isdir(OUT_DIR):
+    os.makedirs(OUT_DIR)
+doc.saveAs(os.path.join(OUT_DIR, DOC_NAME + '.FCStd'))
+
+import Import
+Import.export([bandeja], os.path.join(OUT_DIR, 'FB_N06_bandeja.step'))
+Import.export([tapa], os.path.join(OUT_DIR, 'FB_N06_tapa.step'))
+Import.export([bandeja, tapa] + [m for m, _ in modulos], os.path.join(OUT_DIR, 'FB_N06_montaje.step'))
+
+import MeshPart
+for obj, fname in ((bandeja, 'FB_N06_bandeja.stl'), (tapa, 'FB_N06_tapa.stl')):
+    mesh = MeshPart.meshFromShape(Shape=obj.Shape, LinearDeflection=0.05,
+                                  AngularDeflection=0.1, Relative=False)
+    mesh.write(os.path.join(OUT_DIR, fname))
+
+App.Console.PrintMessage('FastBabyDIY N06: modelo guardado en %s\n' % OUT_DIR)
