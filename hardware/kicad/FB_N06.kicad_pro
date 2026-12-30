@@ -1,0 +1,21 @@
+{
+  "meta": {
+    "filename": "FB_N06.kicad_pro",
+    "version": 1
+  },
+  "schematic": {
+    "drawing": {
+      "default_line_thickness": 6.0,
+      "default_text_size": 50.0
+    },
+    "legacy_lib_dir": "",
+    "legacy_lib_list": []
+  },
+  "sheets": [
+    [
+      "ec2c594e-6791-43ae-8be4-74cb0a2c96cd",
+      ""
+    ]
+  ],
+  "text_variables": {}
+}

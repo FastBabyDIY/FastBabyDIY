@@ -1,0 +1,3 @@
+ok 197 items
+ERRORES: 0
+redes comprobadas: 28 � pines: 85 � etiquetas: 48 � s�mbolos de alimentaci�n: 32

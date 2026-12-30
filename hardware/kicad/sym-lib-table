@@ -1,0 +1,3 @@
+(sym_lib_table
+  (lib (name "FastBabyDIY")(type "KiCad")(uri "${KIPRJMOD}/FastBabyDIY.kicad_sym")(options "")(descr "FastBabyDIY N06"))
+)
