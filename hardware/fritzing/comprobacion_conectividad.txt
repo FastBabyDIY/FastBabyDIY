@@ -1,0 +1,7 @@
+N01: piezas 2 · cables 27 · redes 4 · errores 0
+N02: piezas 5 · cables 62 · redes 7 · errores 0
+N03: piezas 8 · cables 106 · redes 10 · errores 0
+N04: piezas 16 · cables 213 · redes 21 · errores 0
+N05: piezas 18 · cables 282 · redes 25 · errores 0
+N06: piezas 23 · cables 336 · redes 28 · errores 0
+TOTAL ERRORES 0
