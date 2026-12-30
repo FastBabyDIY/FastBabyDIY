@@ -1,0 +1,50 @@
+# FastBabyDIY · N06 · H3 Sensores de distancia
+# Pines según el cableado real del .fzz (no según los títulos de las piezas).
+metadata:
+  title: FB_N06 · H3 Sensores
+  pn: FB-N06-H3
+  notes: X2B está en la bandeja. +5V y GND de X2B llegan del XL4005 (ver H5).
+
+connectors:
+  X2B:
+    type: Conector de sensores (en bandeja)
+    subtype: JST-XH 4 vías x3
+    pinlabels: [FR_VCC, FR_TRIG, FR_ECHO, FR_GND, IZ_VCC, IZ_TRIG, IZ_ECHO, IZ_GND, DE_VCC, DE_TRIG, DE_ECHO, DE_GND]
+  J1:
+    type: HC-SR04 frontal
+    subtype: Dupont hembra 4 vías
+    pinlabels: [VCC, TRIG, ECHO, GND]
+  J2:
+    type: HC-SR04 izquierdo
+    subtype: Dupont hembra 4 vías
+    pinlabels: [VCC, TRIG, ECHO, GND]
+  J3:
+    type: HC-SR04 derecho
+    subtype: Dupont hembra 4 vías
+    pinlabels: [VCC, TRIG, ECHO, GND]
+
+cables:
+  W20:
+    gauge: 0.25 mm2
+    length: 0.50
+    colors: [RD, GN, GNWH, BK]
+    shield: false
+  W21:
+    gauge: 0.25 mm2
+    length: 0.70
+    colors: [RD, GN, GNWH, BK]
+  W22:
+    gauge: 0.25 mm2
+    length: 0.70
+    colors: [RD, GN, GNWH, BK]
+
+connections:
+  - - X2B: [1, 2, 3, 4]
+    - W20: [1, 2, 3, 4]
+    - J1: [1, 2, 3, 4]
+  - - X2B: [5, 6, 7, 8]
+    - W21: [1, 2, 3, 4]
+    - J2: [1, 2, 3, 4]
+  - - X2B: [9, 10, 11, 12]
+    - W22: [1, 2, 3, 4]
+    - J3: [1, 2, 3, 4]

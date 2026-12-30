@@ -1,0 +1,60 @@
+# FastBabyDIY · N06 · H4 Pulsadores (INPUT_PULLUP: el pulsador cierra a GND)
+metadata:
+  title: FB_N06 · H4 Pulsadores
+  pn: FB-N06-H4
+  notes: Los tres pulsadores comparten el hilo de GND (puenteado en el panel).
+
+connectors:
+  U1:
+    type: Arduino Mega 2560
+    subtype: Dupont macho 1 vía
+    pinlabels: [D22, D23, D24, GND]
+  XP:
+    type: Conector panel de pulsadores
+    subtype: JST-XH 4 vías
+    pinlabels: [AVANCE, DERECHA, IZQUIERDA, GND]
+  S1:
+    type: Pulsador avance
+    subtype: Faston 2,8 mm
+    pinlabels: ['1', '2']
+  S2:
+    type: Pulsador derecha
+    subtype: Faston 2,8 mm
+    pinlabels: ['1', '2']
+  S3:
+    type: Pulsador izquierda
+    subtype: Faston 2,8 mm
+    pinlabels: ['1', '2']
+
+cables:
+  W30:
+    gauge: 0.25 mm2
+    length: 0.20
+    colors: [GN, GNWH, GNBK, BK]
+  W31:
+    gauge: 0.25 mm2
+    length: 0.60
+    colors: [GN, GNWH, GNBK, BK, BK, BK]
+
+connections:
+  - - U1: [1, 2, 3, 4]
+    - W30: [1, 2, 3, 4]
+    - XP: [1, 2, 3, 4]
+  - - XP: [1]
+    - W31: [1]
+    - S1: [1]
+  - - XP: [2]
+    - W31: [2]
+    - S2: [1]
+  - - XP: [3]
+    - W31: [3]
+    - S3: [1]
+  - - XP: [4]
+    - W31: [4]
+    - S1: [2]
+  - - XP: [4]
+    - W31: [5]
+    - S2: [2]
+  - - XP: [4]
+    - W31: [6]
+    - S3: [2]

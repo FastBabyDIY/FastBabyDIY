@@ -1,0 +1,8 @@
+Id	Description	Qty	Unit	Designators
+1	Cable, 4 x 0.25 mm²	0.2	m	W30
+2	Cable, 6 x 0.25 mm²	0.6	m	W31
+3	Connector, Arduino Mega 2560, Dupont macho 1 vía, 4 pins	1		U1
+4	Connector, Conector panel de pulsadores, JST-XH 4 vías, 4 pins	1		XP
+5	Connector, Pulsador avance, Faston 2,8 mm, 2 pins	1		S1
+6	Connector, Pulsador derecha, Faston 2,8 mm, 2 pins	1		S2
+7	Connector, Pulsador izquierda, Faston 2,8 mm, 2 pins	1		S3

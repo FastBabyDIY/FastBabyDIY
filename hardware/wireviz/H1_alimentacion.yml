@@ -1,0 +1,98 @@
+# FastBabyDIY · N06 · H1 Alimentación (12 V)
+# Longitudes estimadas: medir en el coche antes de cortar. Sección según corriente
+# de arranque de los dos motores RS390; coordinar con el fusible F1.
+metadata:
+  title: FB_N06 · H1 Alimentación
+  pn: FB-N06-H1
+  notes: Batería fuera de la bandeja. F1 y SW1 propuestos. Masa común en X1.
+
+connectors:
+  B1:
+    type: Batería GEL UP5-12 (12 V 5 Ah)
+    subtype: Faston hembra 6,3 mm
+    pinlabels: [+, '-']
+  F1:
+    type: Portafusible en línea
+    subtype: fusible de cuchilla 7,5 A lento
+    pinlabels: [IN, OUT]
+  SW1:
+    type: Interruptor general 12 V 10 A
+    subtype: Faston 6,3 mm
+    pinlabels: [COM, 'NO']
+  X1:
+    type: Bornero de potencia (en bandeja)
+    subtype: tornillo 2,5 mm²
+    pinlabels: [+12V_a, +12V_b, +12V_c, +12V_d, GND_a, GND_b, GND_c, GND_d, GND_e]
+  U2:
+    type: XL4005 (entrada)
+    subtype: bornas de tornillo
+    pinlabels: [IN+, IN-]
+  U4:
+    type: DRV8871 izquierdo (potencia)
+    subtype: bornas de tornillo
+    pinlabels: [VM, GND]
+  U5:
+    type: DRV8871 derecho (potencia)
+    subtype: bornas de tornillo
+    pinlabels: [VM, GND]
+  XD:
+    type: Hacia divisor R1/R2 (A8) y masa lógica
+    subtype: Dupont hembra 2 vías
+    pinlabels: [+12V, GND]
+
+cables:
+  W1:
+    gauge: 1.5 mm2
+    length: 0.40
+    colors: [RD, BK]
+    wirelabels: [+ batería, '- batería']
+  W2:
+    gauge: 1.5 mm2
+    length: 0.10
+    colors: [RD]
+  W3:
+    gauge: 1.5 mm2
+    length: 0.25
+    colors: [RD]
+  W4:
+    gauge: 1.0 mm2
+    length: 0.15
+    colors: [RD, BK]
+  W5:
+    gauge: 1.0 mm2
+    length: 0.15
+    colors: [RD, BK]
+  W6:
+    gauge: 1.0 mm2
+    length: 0.15
+    colors: [RD, BK]
+  W7:
+    gauge: 0.25 mm2
+    length: 0.20
+    colors: [RD, BK]
+
+connections:
+  - - B1: [1]
+    - W1: [1]
+    - F1: [1]
+  - - B1: [2]
+    - W1: [2]
+    - X1: [5]
+  - - F1: [2]
+    - W2: [1]
+    - SW1: [2]
+  - - SW1: [1]
+    - W3: [1]
+    - X1: [1]
+  - - X1: [2, 6]
+    - W4: [1, 2]
+    - U2: [1, 2]
+  - - X1: [3, 7]
+    - W5: [1, 2]
+    - U4: [1, 2]
+  - - X1: [4, 8]
+    - W6: [1, 2]
+    - U5: [1, 2]
+  - - X1: [4, 9]
+    - W7: [1, 2]
+    - XD: [1, 2]

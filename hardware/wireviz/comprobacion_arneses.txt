@@ -1,0 +1,3 @@
+hilos: 63 � ERRORES: 0
+WireViz 0.4.1; cinco arneses regenerados desde YAML.
+Nota conceptual: X2A (8 vías, lado Arduino) y X2B (12 vías, ramas a HC-SR04) se unen en el punto de distribución de la bandeja; confirmar conectores y construcción reales.

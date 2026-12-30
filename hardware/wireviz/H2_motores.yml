@@ -1,0 +1,63 @@
+# FastBabyDIY · N06 · H2 Motores
+metadata:
+  title: FB_N06 · H2 Motores
+  pn: FB-N06-H2
+  notes: Si un motor gira al revés, invertir sus dos hilos en XM. Cable con alivio de tracción al salir de la bandeja.
+
+connectors:
+  U4:
+    type: DRV8871 izquierdo (salida)
+    subtype: bornas de tornillo
+    pinlabels: [OUT1, OUT2]
+  U5:
+    type: DRV8871 derecho (salida)
+    subtype: bornas de tornillo
+    pinlabels: [OUT1, OUT2]
+  XM1:
+    type: Conector motor izquierdo
+    subtype: XT30 (o Faston 4,8 mm)
+    pinlabels: [A, B]
+  XM2:
+    type: Conector motor derecho
+    subtype: XT30 (o Faston 4,8 mm)
+    pinlabels: [A, B]
+  M1:
+    type: Motor QL-1 RS390 izquierdo
+    subtype: terminales soldados de fábrica
+    pinlabels: ['1', '2']
+  M2:
+    type: Motor QL-1 RS390 derecho
+    subtype: terminales soldados de fábrica
+    pinlabels: ['1', '2']
+
+cables:
+  W10:
+    gauge: 1.0 mm2
+    length: 0.30
+    colors: [OG, WH]
+  W11:
+    gauge: 1.0 mm2
+    length: 0.30
+    colors: [OG, WH]
+  W12:
+    gauge: 1.0 mm2
+    length: 0.35
+    colors: [OG, WH]
+  W13:
+    gauge: 1.0 mm2
+    length: 0.35
+    colors: [OG, WH]
+
+connections:
+  - - U4: [1, 2]
+    - W10: [1, 2]
+    - XM1: [1, 2]
+  - - XM1: [1, 2]
+    - W12: [1, 2]
+    - M1: [1, 2]
+  - - U5: [1, 2]
+    - W11: [1, 2]
+    - XM2: [1, 2]
+  - - XM2: [1, 2]
+    - W13: [1, 2]
+    - M2: [1, 2]

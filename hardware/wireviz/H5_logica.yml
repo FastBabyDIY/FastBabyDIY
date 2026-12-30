@@ -1,0 +1,95 @@
+# FastBabyDIY · N06 · H5 Cableado lógico interno (bandeja)
+# R1/R2/C1, R3/D1 y R4/R5 van en una regleta de pines o en línea con termorretráctil.
+metadata:
+  title: FB_N06 · H5 Lógica interna
+  pn: FB-N06-H5
+  notes: Separar este mazo del de potencia (canal de cables). No alimentar el Mega por USB y por 5V a la vez.
+
+connectors:
+  U1:
+    type: Arduino Mega 2560
+    subtype: Dupont macho
+    pinlabels: [5V, GND, A8, D26, D18/TX1, D19/RX1, D5, D6, D9, D10, A0, A1, A2, A3, D7, D8]
+  U2:
+    type: XL4005 (salida 5,0 V)
+    subtype: bornas de tornillo
+    pinlabels: [OUT+, OUT-]
+  U4:
+    type: DRV8871 izquierdo (control)
+    subtype: Dupont hembra
+    pinlabels: [IN1, IN2]
+  U5:
+    type: DRV8871 derecho (control)
+    subtype: Dupont hembra
+    pinlabels: [IN1, IN2]
+  U3:
+    type: HC-05
+    subtype: Dupont hembra 6 vías
+    pinlabels: [STATE, RXD, TXD, GND, VCC, EN]
+  XR:
+    type: Regleta de pasivos (R1-R5, C1, D1) · +12V y GND llegan por XD (H1)
+    subtype: Dupont / termorretráctil
+    pinlabels: [VBAT_SENSE, LED_BAT, UART_TX_MCU, HC05_RXD, GND, +12V]
+  X2A:
+    type: Conector de sensores (lado bandeja)
+    subtype: JST-XH
+    pinlabels: [+5V, GND, FR_TRIG, FR_ECHO, IZ_TRIG, IZ_ECHO, DE_TRIG, DE_ECHO]
+
+cables:
+  W40:
+    gauge: 0.5 mm2
+    length: 0.20
+    colors: [RD, BK]
+    wirelabels: [+5V, GND]
+  W41:
+    gauge: 0.25 mm2
+    length: 0.15
+    colors: [RD, BK]
+  W42:
+    gauge: 0.25 mm2
+    length: 0.20
+    colors: [VT, VT, VT, VT]
+    wirelabels: [IN1_IZQ, IN2_IZQ, IN1_DER, IN2_DER]
+  W43:
+    gauge: 0.14 mm2
+    length: 0.15
+    colors: [BU, BU, RD, BK]
+    wirelabels: [UART_RX_MCU, HC05_RXD, +5V, GND]
+  W44:
+    gauge: 0.14 mm2
+    length: 0.10
+    colors: [YE, GN, BU]
+    wirelabels: [VBAT_SENSE, LED_BAT, UART_TX_MCU]
+  W45:
+    gauge: 0.25 mm2
+    length: 0.20
+    colors: [GN, GNWH, GN, GNWH, GN, GNWH]
+
+connections:
+  - - U2: [1, 2]
+    - W40: [1, 2]
+    - U1: [1, 2]
+  - - U2: [1, 2]
+    - W41: [1, 2]
+    - X2A: [1, 2]
+  - - U1: [7, 8]
+    - W42: [1, 2]
+    - U4: [1, 2]
+  - - U1: [9, 10]
+    - W42: [3, 4]
+    - U5: [1, 2]
+  - - U3: [3]
+    - W43: [1]
+    - U1: [6]
+  - - U3: [2]
+    - W43: [2]
+    - XR: [4]
+  - - U3: [5, 4]
+    - W43: [3, 4]
+    - U2: [1, 2]
+  - - U1: [3, 4, 5]
+    - W44: [1, 2, 3]
+    - XR: [1, 2, 3]
+  - - U1: [11, 12, 13, 14, 15, 16]
+    - W45: [1, 2, 3, 4, 5, 6]
+    - X2A: [3, 4, 5, 6, 7, 8]

@@ -1,0 +1,6 @@
+Id	Description	Qty	Unit	Designators
+1	Cable, 4 x 0.25 mm²	1.9	m	W20, W21, W22
+2	Connector, Conector de sensores (en bandeja), JST-XH 4 vías x3, 12 pins	1		X2B
+3	Connector, HC-SR04 derecho, Dupont hembra 4 vías, 4 pins	1		J3
+4	Connector, HC-SR04 frontal, Dupont hembra 4 vías, 4 pins	1		J1
+5	Connector, HC-SR04 izquierdo, Dupont hembra 4 vías, 4 pins	1		J2
